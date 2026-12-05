@@ -3,40 +3,34 @@
 #include <string>
 using namespace std;
 
-string count_hanoi(int cnt) {
-  if (cnt <= 1)
-    return to_string(cnt);
+string count_hanoi(int n) {
+  string count = "0";
 
-  string s = count_hanoi(cnt - 1);
-  string ret = "";
+  for (int step = 0; step < n; ++step) {
+    int carry = 1;
+    for (size_t i = count.size(); i > 0; --i) {
+      char &digit = count[i - 1];
+      int value = 2 * (digit - '0') + carry;
 
-  int len = s.size();
-  int is_over_ten = 0;
-  for (int i = len; i > 0; i--) {
-    int is_first = i == len;
+      digit = '0' + (value % 10);
+      carry = value / 10;
+    }
 
-    int digit = 2 * (s[i - 1] - '0') + is_first + is_over_ten;
-
-    is_over_ten = digit / 10;
-
-    ret = to_string(digit % 10) + ret;
+    if (carry != 0) {
+      count.insert(count.begin(), '1');
+    }
   }
 
-  if (is_over_ten) {
-    ret = "1" + ret;
-  }
-
-  return ret;
+  return count;
 }
 
-void print_hanoi(int cnt, int from, int through, int to) {
-  if (cnt == 1) {
-    cout << from << ' ' << to << '\n';
-  } else {
-    print_hanoi(cnt - 1, from, to, through);
-    cout << from << ' ' << to << '\n';
-    print_hanoi(cnt - 1, through, from, to);
-  }
+void print_hanoi(int n, int from, int through, int to) {
+  if (n == 0)
+    return;
+
+  print_hanoi(n - 1, from, to, through);
+  cout << from << ' ' << to << '\n';
+  print_hanoi(n - 1, through, from, to);
 }
 
 int main() {
