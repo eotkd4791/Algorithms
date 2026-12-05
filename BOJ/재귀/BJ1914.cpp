@@ -4,29 +4,28 @@
 using namespace std;
 
 string count_hanoi(int cnt) {
-  if (cnt <= 1) {
+  if (cnt <= 1)
     return to_string(cnt);
-  }
 
   string s = count_hanoi(cnt - 1);
   string ret = "";
-  bool is_over_ten = false;
 
-  for (size_t i = s.size(); i > 0; i--) {
-    int digit = 2 * (s[i - 1] - '0');
-    digit = is_over_ten ? digit + 1 : digit;
-    digit = i == s.size() ? digit + 1 : digit;
-    is_over_ten = false;
+  int len = s.size();
+  int is_over_ten = 0;
+  for (int i = len; i > 0; i--) {
+    int is_first = i == len;
 
-    if (digit >= 10) {
-      is_over_ten = true;
-      digit -= 10;
-    }
-    ret = to_string(digit) + ret;
+    int digit = 2 * (s[i - 1] - '0') + is_first + is_over_ten;
+
+    is_over_ten = digit / 10;
+
+    ret = to_string(digit % 10) + ret;
   }
+
   if (is_over_ten) {
     ret = "1" + ret;
   }
+
   return ret;
 }
 
@@ -45,7 +44,6 @@ int main() {
   cin.tie(0);
 
   int N;
-
   cin >> N;
 
   cout << count_hanoi(N) << '\n';
